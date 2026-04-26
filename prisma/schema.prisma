@@ -1,0 +1,55 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Visitor {
+  id        Int      @id @default(autoincrement())
+  ipAddress String   @unique
+  country   String?
+  createdAt DateTime @default(now())
+}
+
+model ProjectSettings {
+  id          Int      @id @default(autoincrement())
+  logoUrl     String // URL for the project's logo
+  name        String // Name of the project
+  description String? // Optional description of the project
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Blog {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Messages {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  Message   String
+  createdAt DateTime @default(now())
+}
+
+model Admins {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model ToolAnalytics {
+  id             Int      @id @default(autoincrement())
+  name           String
+  total_requests Int
+  updateAt       DateTime @updatedAt
+}

@@ -1,0 +1,10 @@
+[lcl-host]
+realm-apid = 'localhost'
+
+[org]
+apid = 'abdallahawd'
+
+[service]
+apid = 'ai-detector'
+category = 'javascript'
+cert-style = 'acme'
